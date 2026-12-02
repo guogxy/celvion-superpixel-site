@@ -209,3 +209,9 @@ img { display: block; max-width: 100%; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+.hero h1 span, .reach-copy h2 span { white-space: normal; }
+.language-select { appearance: none; -webkit-appearance: none; margin-left: 4px; padding: 7px 28px 7px 11px; color: var(--cyan); border: 1px solid rgba(35,215,242,.28); border-radius: 10px; background: rgba(11,15,29,.84) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%2323d7f2' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center; font: inherit; font-size: .86rem; font-weight: 650; cursor: pointer; transition: border-color .16s ease, background-color .16s ease; }
+.language-select:hover, .language-select:focus-visible { border-color: var(--cyan); background-color: rgba(20,32,62,.9); outline: none; }
+.language-select option { background: #070b1a; color: #f8fbff; }
+.lang-notice { margin: 18px 0 0; max-width: 680px; padding: 12px 16px; border: 1px solid rgba(35,215,242,.28); border-radius: 13px; background: rgba(35,215,242,.08); color: var(--text); font-size: .9rem; line-height: 1.55; }
