@@ -73,7 +73,6 @@ export default function LegalPage({
       </header>
       <main id="main" className="legal-main">
         <section className="legal-hero shell">
-          <p className="eyebrow">{content.kicker}</p>
           <h1>{content.title}</h1>
           <p className="legal-lede">{content.lede}</p>
           {content.effective && <p className="effective">{content.effective}</p>}
@@ -109,7 +108,10 @@ export default function LegalPage({
                         target={link.href.startsWith('http') ? '_blank' : undefined}
                         rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
                       >
-                        {link.label} <span aria-hidden="true">↗</span>
+                        <span>{link.label}</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M7 17L17 7M7 7h10v10" />
+                        </svg>
                       </a>
                     ))}
                   </div>

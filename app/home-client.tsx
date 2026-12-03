@@ -9,6 +9,16 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 export default function HomeClient() {
   const [language, setLanguage] = useSuperPixelLanguage();
   const t = COPY[language];
+  const arrowRight = (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+  const arrowUpRight = (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7 17L17 7M7 7h10v10" />
+    </svg>
+  );
 
   return (
     <>
@@ -45,27 +55,23 @@ export default function HomeClient() {
       <main id="main">
         <section className="hero shell">
           <div className="hero-copy">
-            <p className="eyebrow">{t.eyebrow}</p>
             <h1>
-              {t.title.split('\n').map((line, index) => (
-                <span key={line} className={index ? 'gradient-text' : ''}>
-                  {line}
-                </span>
+              {t.title.split('\n').map((line) => (
+                <span key={line}>{line}</span>
               ))}
             </h1>
             <p className="lede">{t.lede}</p>
             <div className="button-row">
               <span className="button primary">{t.soon}</span>
               <Link className="button secondary" href="/support">
-                {t.support} <span aria-hidden="true">↗</span>
+                <span>{t.support}</span>
+                {arrowUpRight}
               </Link>
             </div>
             <p className="availability">{t.note}</p>
           </div>
-          <div className="phone-stage" aria-label="Celvion SuperPixel camera interface preview">
-            <div className="glow glow-cyan" />
-            <div className="glow glow-magenta" />
-            <div className="phone-frame">
+          <div className="preview-stage" aria-label="Celvion SuperPixel camera interface preview">
+            <div className="device-shot">
               <Image
                 src={`${basePath}/assets/camera-preview.png`}
                 alt="Celvion SuperPixel camera interface showing multi-frame RAW capture"
@@ -88,37 +94,33 @@ export default function HomeClient() {
           <div className="shell">
             <div className="section-heading">
               <div>
-                <p className="eyebrow">{t.workflowEyebrow}</p>
                 <h2>{t.workflowTitle}</h2>
               </div>
               <p>{t.workflowBody}</p>
             </div>
-            <div className="feature-grid">
+            <ol className="feature-grid">
               {t.features.map(([number, title, body]) => (
-                <article className="feature-card" key={number}>
-                  <span>{number}</span>
+                <li className="feature-card" key={number}>
                   <h3>{title}</h3>
                   <p>{body}</p>
-                </article>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
         <section className="reach-section shell">
           <div className="reach-visual" aria-hidden="true">
-            <div className="lens-ring ring-one">
+            <div className="reach-ring ring-one">
               <span>1×</span>
             </div>
-            <div className="lens-ring ring-two">
+            <div className="reach-ring ring-two">
               <span>2×</span>
             </div>
-            <div className="lens-ring ring-four">
+            <div className="reach-ring ring-four">
               <span>4×</span>
             </div>
-            <div className="detail-grid" />
           </div>
           <div className="reach-copy">
-            <p className="eyebrow">{t.reachEyebrow}</p>
             <h2>
               {t.reachTitle.split('\n').map((line) => (
                 <span key={line}>{line}</span>
@@ -140,15 +142,15 @@ export default function HomeClient() {
         <section className="privacy-section">
           <div className="shell privacy-panel">
             <div>
-              <p className="eyebrow">{t.privacyEyebrow}</p>
               <h2>{t.privacyTitle}</h2>
               <p>{t.privacyBody}</p>
               <Link className="inline-link" href="/privacy">
-                {t.privacyLink} <span aria-hidden="true">→</span>
+                <span>{t.privacyLink}</span>
+                {arrowRight}
               </Link>
             </div>
             <div className="privacy-orbit" aria-hidden="true">
-              <Image src={`${basePath}/assets/app-icon.png`} alt="" width={132} height={132} />
+              <Image src={`${basePath}/assets/app-icon.png`} alt="" width={128} height={128} />
               <span className="orbit orbit-one" />
               <span className="orbit orbit-two" />
             </div>

@@ -6,8 +6,8 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 export const metadata: Metadata = {
   metadataBase: new URL('https://guogxy.github.io/'),
   title: {
-    default: 'Celvion SuperPixel — Computational Telephoto Camera',
-    template: '%s — Celvion SuperPixel',
+    default: 'Celvion SuperPixel: Computational Telephoto Camera',
+    template: '%s | Celvion SuperPixel',
   },
   description: 'Multi-frame computational telephoto, independently developed MFSR, RAW capture, and optional on-device AI enhancement for iPhone.',
   icons: { icon: `${basePath}/assets/app-icon.png`, apple: `${basePath}/assets/app-icon.png` },
